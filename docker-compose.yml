@@ -1,0 +1,13 @@
+services:
+  gpio-relay-api:
+    build: .
+    container_name: gpio-relay-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    devices:
+      - /dev/gpiochip0:/dev/gpiochip0
+    volumes:
+      - .:/home/gpioapi/workspace
+      - ./config.json:/app/config.json:ro
+    tty: true

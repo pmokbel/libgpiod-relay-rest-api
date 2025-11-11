@@ -1,0 +1,32 @@
+{
+  "api_token_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+  "gpio_chip": "/dev/gpiochip0",
+  "devices": {
+    "door_strike": {
+      "gpio": "GPIO26",
+      "type": "trigger",
+      "trigger_duration_ms": 200,
+      "active_low": true,
+      "description": "Door strike relay - trigger only (active-low)"
+    },
+    "led_control": {
+      "gpio": "GPIO17",
+      "type": "switch",
+      "active_low": false,
+      "description": "LED control - on/off switching (normal logic)"
+    },
+    "garage_door": {
+      "gpio": "GPIO27",
+      "type": "trigger",
+      "trigger_duration_ms": 500,
+      "active_low": true,
+      "description": "Garage door opener - trigger (active-low)"
+    },
+    "light_relay": {
+      "gpio": "GPIO22",
+      "type": "switch",
+      "active_low": true,
+      "description": "Light relay - binary switch (active-low)"
+    }
+  }
+}
