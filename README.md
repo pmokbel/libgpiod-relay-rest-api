@@ -1,4 +1,4 @@
-# GPIO Remote Daemon API
+# libgpiod-relay-rest-api - libgpiod REST Relay Daemon API
 
 A lightweight, secure REST API daemon for remote GPIO control on Linux systems with GPIO support (Raspberry Pi, embedded Linux devices, etc.). Perfect for home automation, IoT projects, and remote device control.
 
@@ -65,7 +65,6 @@ The API will be available at `http://localhost:8080`
       "gpio": "GPIO26",
       "type": "trigger",
       "trigger_duration_ms": 200,
-      "active_low": true,
       "description": "Door strike relay"
     },
     "outdoor_light": {
@@ -163,7 +162,6 @@ switch:
   - platform: rest
     name: "Outdoor Light"
     resource: "http://192.168.1.100:8080/api/devices/outdoor_light"
-    state_resource: "http://192.168.1.100:8080/api/devices/outdoor_light"
     is_on_template: '{{ value_json.state == "on" }}'
     headers:
       Authorization: !secret gpio_api_token
@@ -218,13 +216,6 @@ python server.py
 docker-compose build
 ```
 
-### Version Bumping
-
-```bash
-./bump_version.sh 1.0.1
-git push origin v1.0.1
-```
-
 ## Security Notes
 
 - Never commit `config.json` with production tokens
@@ -252,7 +243,6 @@ git push origin v1.0.1
 ## Documentation
 
 - [SETUP.md](SETUP.md) - Detailed setup and deployment guide
-- [CLAUDE.md](CLAUDE.md) - Developer documentation and architecture details
 
 ## License
 
